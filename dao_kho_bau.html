@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đảo kho báu – Toán lớp 1 | Thang điểm 100</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10245a;--gold:#ffca45;--mint:#4de0b2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',sans-serif;color:#172554;background:linear-gradient(180deg,#31c5ed 0%,#087dbb 48%,#073b83 100%);overflow-x:hidden}
+h1,h2,h3,.title{font-family:'Baloo 2',cursive}
+button,input{font:inherit}
+button{cursor:pointer}
+.ocean{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 15% 15%,#b5f4ff66,transparent 27%),radial-gradient(ellipse at 85% 65%,#1b62b866,transparent 35%)}
+.wave{position:absolute;left:-10%;width:120%;height:170px;border-radius:48%;background:#ffffff12;animation:wave 13s ease-in-out infinite alternate}
+.wave.w1{top:35%;transform:rotate(-5deg)}.wave.w2{top:68%;animation-delay:-5s;opacity:.6}
+@keyframes wave{to{transform:translateX(5%) rotate(5deg)}}
+.bubble{position:absolute;border-radius:50%;border:2px solid #ffffff55;animation:rise 12s linear infinite}
+@keyframes rise{from{transform:translateY(110vh);opacity:0}15%{opacity:.8}to{transform:translateY(-20vh);opacity:0}}
+.shell{position:relative;z-index:1;width:min(100% - 28px,980px);margin:0 auto;padding:22px 0 62px}
+.glass{background:linear-gradient(145deg,#fffffffa,#eafaffef);border:5px solid #fff;border-radius:30px;box-shadow:0 12px 0 #073a7b55,0 22px 42px #062d5c55}
+.btn3{border:3px solid #fff;border-radius:22px;color:white;font-weight:1000;font-family:'Baloo 2';box-shadow:0 7px 0 #12356a66,0 12px 18px #12356a33;transition:.15s; text-shadow:0 2px 2px #17355b55}
+.btn3:hover{transform:translateY(-3px);filter:brightness(1.06)}.btn3:active{transform:translateY(4px);box-shadow:0 2px 0 #12356a66}
+.hidden{display:none!important}
+.credit{position:fixed;bottom:0;left:0;right:0;z-index:20;text-align:center;background:#08275bdc;color:#fff;padding:8px 12px;font-size:12px;font-weight:900;letter-spacing:.2px;backdrop-filter:blur(8px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.sound{border:2px solid white;background:#ffd34f;border-radius:16px;padding:9px 14px;font-size:22px;box-shadow:0 4px 0 #9c641e}
+.hero{text-align:center;padding:25px 22px 30px}
+.hero-icon{font-size:clamp(70px,12vw,112px);filter:drop-shadow(0 12px 7px #063b7770);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:8px 0;color:#ffbd24;text-shadow:0 4px 0 #a94c0b,0 8px 8px #17355b77}
+.hero p{font-size:clamp(16px,2.5vw,21px);font-weight:900;color:#174071}
+.field{display:block;width:100%;border:3px solid #b8def3;border-radius:15px;padding:12px 14px;background:#fff;font-weight:800;color:#17345d;outline:none}
+.field:focus{border-color:#17a9d7;box-shadow:0 0 0 4px #38bdf833}
+.label{display:block;text-align:left;font-size:14px;font-weight:1000;color:#285078;margin:0 0 6px}
+.map-title{text-align:center;color:white;text-shadow:0 3px 5px #07345b;font-size:clamp(25px,4vw,38px);margin:8px 0 15px}
+.island-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.island{min-height:160px;border:3px solid #fff;border-radius:23px;padding:12px 6px;background:linear-gradient(155deg,#fff,#d9f7ff);box-shadow:0 7px 0 #06457c88;text-align:center;position:relative;overflow:hidden}
+.island .emoji{font-size:48px;filter:drop-shadow(0 5px 3px #16416b55)}
+.island strong{display:block;font-family:'Baloo 2';font-size:16px;color:#173b6c;line-height:1.1}
+.island small{font-weight:900;color:#39739a}
+.island.locked{filter:saturate(.5);opacity:.67}
+.island.done{background:linear-gradient(145deg,#fff8c7,#ffe17a);border-color:#fff0a6}
+.island.current{outline:5px solid #ffce45;transform:translateY(-4px)}
+@media(max-width:700px){.island-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.island:last-child{grid-column:span 2}.island{min-height:135px}.island .emoji{font-size:40px}}
+.panel{padding:clamp(18px,4vw,32px);text-align:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#e0f4ff;color:#14517e;border-radius:99px;padding:7px 16px;font-weight:1000}
+.progress{height:13px;background:#cce8fa;border-radius:20px;overflow:hidden;border:2px solid white;flex:1}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#28c995,#ffcf48);transition:width .4s}
+.question{font-family:'Baloo 2';font-size:clamp(25px,4.5vw,39px);font-weight:900;color:#172f59;line-height:1.2;margin:12px auto}
+.visual{font-size:clamp(38px,7vw,65px);margin:8px auto 12px;min-height:62px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.answer{min-height:76px;border:3px solid white;border-radius:20px;color:#fff;font-family:'Baloo 2';font-size:clamp(21px,3vw,30px);font-weight:900;text-shadow:0 2px 2px #17355b66;box-shadow:0 6px 0 #17355b55;transition:.15s;padding:12px}
+.answer:hover{transform:translateY(-3px)}.answer:disabled{opacity:.45;filter:grayscale(.8)}
+.answer:nth-child(4n+1){background:linear-gradient(#fb7185,#e11d48)}.answer:nth-child(4n+2){background:linear-gradient(#38bdf8,#1671d2)}.answer:nth-child(4n+3){background:linear-gradient(#fbbf24,#e8790b)}.answer:nth-child(4n){background:linear-gradient(#a78bfa,#7040c9)}
+.shape-row{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,35px);flex-wrap:wrap}
+.shape{width:78px;height:78px;display:inline-flex;align-items:center;justify-content:center}
+.feedback{position:fixed;inset:0;background:#061d4dcc;backdrop-filter:blur(6px);z-index:10;display:grid;place-items:center;padding:18px}
+.feedback-card{width:min(100%,460px);padding:28px;text-align:center}
+.feedback-card .big{font-size:72px}
+.feedback-card h2{font-size:36px;margin:4px 0}
+.island-scene{font-size:clamp(60px,12vw,100px);filter:drop-shadow(0 10px 5px #16416b66);margin:8px}
+.stat{background:#f0f9ff;border:2px solid #c6e9fb;border-radius:18px;padding:12px}
+.stat b{display:block;font-family:'Baloo 2';font-size:29px;color:#0d6da3}
+.honor-panel{position:relative;overflow:hidden;border-color:#fff2b5;background:radial-gradient(ellipse at 50% 0%,#fff4bd 0%,#fff 48%,#e5f8ff 100%)}
+.honor-crown{font-size:54px;line-height:1;filter:drop-shadow(0 5px 3px #d18a1d66);animation:float 2.4s ease-in-out infinite}
+.honor-ribbon{display:inline-block;margin:4px auto 8px;padding:8px 22px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fcd34d,#f59e0b);color:#713f12;font-weight:1000;letter-spacing:1px;box-shadow:0 4px 0 #b7791f55}
+.honor-title{font-size:clamp(38px,7vw,62px);line-height:1.05;color:#d97706;text-shadow:0 3px 0 #fde68a,0 6px 8px #92400e33;margin:8px 0}
+.honor-score{width:min(100%,420px);margin:0 auto;padding:15px 20px;border:3px solid #fcd34d;border-radius:25px;background:linear-gradient(145deg,#fff7cc,#ffdf70);box-shadow:0 7px 0 #d49a2d55}
+.honor-score span{display:block;font-weight:1000;color:#854d0e;letter-spacing:.8px}
+.honor-score strong{display:block;font-family:'Baloo 2';font-size:clamp(48px,9vw,68px);line-height:1.05;color:#b45309}
+.honor-score small{font-size:24px;color:#92400e}
+.honor-message{font-size:19px;font-weight:1000;color:#0e7490;margin:12px 0 22px}
+
+@media(max-width:480px){.answers{gap:9px}.answer{min-height:68px;padding:8px}.topbar{justify-content:center}.panel{padding:18px 13px}}
+</style>
+</head>
+<body>
+<div class="ocean" aria-hidden="true"><div class="wave w1"></div><div class="wave w2"></div></div>
+<div class="shell">
+  <div class="topbar">
+    <div class="pill">🏝️ TOÁN LỚP 1 · HÀNH TRÌNH KHÁM PHÁ</div>
+    <button class="sound" id="soundBtn" onclick="toggleSound()" aria-label="Bật tắt âm thanh">🔊</button>
+  </div>
+
+  <section id="startScreen" class="glass hero">
+    <div class="hero-icon">🧭🏝️💎</div>
+    <h1>ĐẢO KHO BÁU</h1>
+    <p>Vượt thử thách Toán học – khám phá 5 hòn đảo kỳ thú!</p>
+    <div class="max-w-xl mx-auto grid sm:grid-cols-2 gap-4 my-6">
+      <div><label class="label" for="studentName">👧 Họ và tên học sinh</label><input class="field" id="studentName" maxlength="60" placeholder="Nhập họ và tên của em"></div>
+      <div><label class="label" for="studentClass">🎒 Lớp</label><input class="field" id="studentClass" maxlength="20" placeholder="Ví dụ: 1A"></div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-3 text-sm font-extrabold text-sky-900 mb-6">
+      <span>⭐ 5 hòn đảo</span><span>·</span><span>🧩 10 câu hỏi</span><span>·</span><span>🏅 10 điểm/câu</span><span>·</span><span>🎁 Mở rương báu</span>
+    </div>
+    <button class="btn3 px-10 py-4 text-2xl bg-gradient-to-b from-emerald-400 to-green-600" onclick="beginJourney()">BẮT ĐẦU KHÁM PHÁ 🚢</button>
+  </section>
+
+  <section id="mapScreen" class="hidden">
+    <div class="text-center text-white mb-4">
+      <div class="text-lg font-black" id="welcomeLine"></div>
+      <h2 class="title map-title">BẢN ĐỒ 5 ĐẢO KHO BÁU</h2>
+      <p class="font-extrabold drop-shadow">Mỗi hòn đảo có 2 thử thách. Hoàn thành để mở khóa đảo tiếp theo!</p>
+    </div>
+    <div id="islandGrid" class="island-grid"></div>
+    <div class="text-center mt-6"><button id="mapContinue" class="btn3 px-8 py-3 text-xl bg-gradient-to-b from-amber-400 to-orange-500" onclick="enterCurrentIsland()">ĐẾN ĐẢO ĐANG MỞ 🚤</button></div>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div class="glass p-4 mb-4">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="pill" id="islandPill">🏝️ Đảo 1/5</div>
+        <div class="font-black text-amber-600 text-xl">⭐ <span id="score">0</span>/100 điểm</div>
+      </div>
+      <div class="flex items-center gap-3 mt-3">
+        <b class="text-sm text-sky-900 whitespace-nowrap" id="questionCount">Câu 1/2</b>
+        <div class="progress"><div id="progressFill"></div></div>
+      </div>
+    </div>
+    <div class="glass panel">
+      <div class="island-scene" id="islandEmoji">🌴</div>
+      <div class="pill" id="islandName">Đảo Dừa Xanh</div>
+      <div class="visual" id="questionVisual"></div>
+      <h2 class="question" id="questionText">Câu hỏi</h2>
+      <p class="text-slate-500 font-bold text-sm" id="questionHint">Hãy suy nghĩ và chọn đáp án đúng nhé!</p>
+    </div>
+    <div id="answerGrid" class="answers"></div>
+  </section>
+
+  
+<section id="endScreen" class="hidden glass panel honor-panel">
+    <div class="honor-crown">👑</div>
+    <div class="text-6xl mb-2">🏆🎉💎</div>
+    <p class="honor-ribbon">VINH DANH NHÀ THÁM HIỂM</p>
+    <h1 class="title honor-title">HOÀN THÀNH XUẤT SẮC!</h1>
+    <p class="text-xl font-extrabold text-sky-900 my-3" id="endStudent"></p>
+    <p class="text-slate-700 font-bold mb-6">Em đã chinh phục cả 5 hòn đảo và tìm thấy kho báu tri thức!</p>
+    <div class="honor-score"><span>TỔNG ĐIỂM CỦA EM</span><strong><span id="finalScore">0</span><small> / 100</small></strong></div>
+    <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto my-5">
+      <div class="stat"><span>Số câu trả lời đúng</span><b id="finalCorrect">0/10</b></div>
+      <div class="stat"><span>Danh hiệu</span><b id="finalStars">⭐</b></div>
+    </div>
+    <p class="honor-message">🌟 Em thật chăm chỉ và đáng tự hào! 🌟</p>
+    <button class="btn3 px-9 py-4 text-2xl bg-gradient-to-b from-amber-400 to-orange-500" onclick="restartGame()">CHƠI LẠI 🔄</button>
+  </section>
+
+</div>
+
+<div id="feedback" class="feedback hidden">
+  <div class="glass feedback-card">
+    <div class="big" id="feedbackEmoji">🎉</div>
+    <h2 class="title text-emerald-600" id="feedbackTitle">Chính xác!</h2>
+    <p class="font-extrabold text-slate-600 text-lg mb-5" id="feedbackText"></p>
+    <button class="btn3 w-full py-3 text-2xl bg-gradient-to-b from-sky-400 to-blue-600" id="feedbackButton" onclick="feedbackAction()">TIẾP TỤC 🚀</button>
+  </div>
+</div>
+
+<div class="credit">Người thiết kế: Lương Thị Vân Anh - 0978372572</div>
+
+<script>
+const islands=[
+ {name:"Đảo Dừa Xanh",emoji:"🌴",color:"",qs:[
+  {v:"🥥 🥥 🥥",q:"Tính nhẩm: 32 + 20 = ?",opts:["52","42","62","50"],a:"52",hint:"Cộng số chục với số chục."},
+  {v:"🐚 🐚 🐚 🐚",q:"Trên bãi biển có 48 vỏ sò, sóng cuốn đi 6 vỏ. Còn lại bao nhiêu vỏ sò?",opts:["42 vỏ","44 vỏ","54 vỏ","36 vỏ"],a:"42 vỏ",hint:"Em hãy thực hiện phép trừ 48 − 6."}
+ ]},
+ {name:"Đảo Hình Kỳ Diệu",emoji:"🧩",qs:[
+  {v:'<div class="shape-row"><svg class="shape" viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="#fb923c" stroke="#9a3412" stroke-width="5"/></svg><svg class="shape" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="3" fill="#38bdf8" stroke="#075985" stroke-width="5"/></svg></div>',q:"Hình nào có 3 cạnh?",opts:["Hình tam giác","Hình vuông","Hình tròn","Hình chữ nhật"],a:"Hình tam giác",hint:"Hãy quan sát và đếm số cạnh của mỗi hình."},
+  {v:'<div class="shape-row"><svg class="shape" viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="#f472b6" stroke="#9d174d" stroke-width="5"/></svg><svg class="shape" viewBox="0 0 100 100"><rect x="8" y="23" width="84" height="54" rx="3" fill="#4ade80" stroke="#166534" stroke-width="5"/></svg></div>',q:"Đồ vật nào thường có dạng hình tròn?",opts:["Bánh xe","Quyển sách","Viên gạch","Cánh cửa"],a:"Bánh xe",hint:"Liên hệ các hình học với đồ vật quanh em."}
+ ]},
+ {name:"Đảo Ngôi Sao",emoji:"⭐",qs:[
+  {v:"🌟 ✨",q:"Điền số thích hợp: 45 + □ = 49",opts:["4","3","5","14"],a:"4",hint:"Lấy 49 trừ đi 45 để tìm số còn thiếu."},
+  {v:"🔢 ⚖️",q:"Điền dấu thích hợp: 36 + 2 □ 40 − 2",opts:["<",">","=","+"],a:"=",hint:"Tính kết quả ở hai vế rồi so sánh."}
+ ]},
+ {name:"Đảo Rùa Con",emoji:"🐢",qs:[
+  {v:"🐢 🌿",q:"Tính: 76 − 24 = ?",opts:["52","62","42","50"],a:"52",hint:"Trừ hàng đơn vị và hàng chục."},
+  {v:"🍓🍓🍓",q:"Mai có 23 quả dâu, mẹ cho thêm 15 quả. Mai có tất cả bao nhiêu quả?",opts:["38 quả","37 quả","28 quả","48 quả"],a:"38 quả",hint:"Bài toán thêm vào thường dùng phép cộng."}
+ ]},
+ {name:"Đảo Rương Vàng",emoji:"💎",qs:[
+  {v:"🗝️ 🔐",q:"Số thích hợp điền vào ô trống: 68 − □ = 60",opts:["8","6","10","18"],a:"8",hint:"Tìm số bị trừ đi bằng cách lấy 68 trừ 60."},
+  {v:"🏆 🎯",q:"Chọn phép tính có kết quả lớn nhất.",opts:["42 + 7","56 − 10","30 + 20","68 − 20"],a:"30 + 20",hint:"Em hãy tính kết quả từng phép tính rồi so sánh."}
+ ]}
+];
+let islandIndex=0,qIndex=0,score=0,correctCount=0,student="",klass="",soundOn=true,audio=null,wrongOnQuestion=false,waitingCorrect=false;
+const $=id=>document.getElementById(id);
+function show(id){["startScreen","mapScreen","gameScreen","endScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function initAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio?.state==="suspended")audio.resume()}
+function tone(f,d=.13,type="sine",delay=0){if(!soundOn)return;initAudio();if(!audio)return;let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,audio.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+d);o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+delay);o.stop(audio.currentTime+delay+d)}
+function clickSound(){tone(520,.08)}
+function goodSound(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,"triangle",i*.1))}
+function badSound(){tone(280,.2);tone(210,.25,"sine",.16)}
+function winSound(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,"triangle",i*.13))}
+function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)clickSound()}
+function beginJourney(){
+ student=$("studentName").value.trim();klass=$("studentClass").value.trim();
+ if(!student||!klass){alert("Em hãy điền họ tên và lớp trước khi bắt đầu nhé!");return}
+ initAudio();clickSound();islandIndex=0;qIndex=0;score=0;correctCount=0;
+ $("welcomeLine").textContent=`Chào nhà thám hiểm ${student} – Lớp ${klass}!`;
+ renderMap();show("mapScreen");
+}
+function renderMap(){
+ $("islandGrid").innerHTML="";
+ islands.forEach((it,i)=>{
+  const state=i<islandIndex?"done":i===islandIndex?"current":"locked";
+  const card=document.createElement("div");card.className=`island ${state}`;
+  card.innerHTML=`<div class="emoji">${i<islandIndex?"🏆":i>islandIndex?"🔒":it.emoji}</div><strong>${it.name}</strong><small>${i<islandIndex?"Đã hoàn thành":i===islandIndex?"Đang mở khóa":"Chưa mở khóa"}</small><small>2 câu hỏi</small>`;
+  $("islandGrid").appendChild(card);
+ });
+ $("mapContinue").textContent=islandIndex===0?"ĐẾN ĐẢO ĐẦU TIÊN 🚤":`TIẾP TỤC ${islands[islandIndex].name.toUpperCase()} 🚤`;
+}
+function enterCurrentIsland(){clickSound();qIndex=0;show("gameScreen");renderQuestion()}
+function renderQuestion(){
+ const island=islands[islandIndex],item=island.qs[qIndex];wrongOnQuestion=false;waitingCorrect=false;
+ $("islandPill").textContent=`🏝️ Đảo ${islandIndex+1}/5`;
+ $("islandName").textContent=island.name;$("islandEmoji").textContent=island.emoji;
+ $("questionCount").textContent=`Câu ${qIndex+1}/2`;
+ $("progressFill").style.width=`${((islandIndex*2+qIndex+1)/10)*100}%`;
+ $("score").textContent=score;$("questionVisual").innerHTML=item.v;
+ $("questionText").textContent=item.q;$("questionHint").textContent=item.hint||"Hãy suy nghĩ và chọn đáp án đúng nhé!";
+ const shuffled=[...item.opts].sort(()=>Math.random()-.5);$("answerGrid").innerHTML="";
+ shuffled.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+".  "+opt;b.onclick=()=>choose(opt,b);$("answerGrid").appendChild(b)});
+}
+function choose(choice,btn){
+ if(waitingCorrect)return;const item=islands[islandIndex].qs[qIndex];
+ if(choice===item.a){
+  waitingCorrect=true;correctCount++;score+=10;goodSound();
+  $("feedbackEmoji").textContent="🎉🌟";$("feedbackTitle").textContent="CHÍNH XÁC!";
+  $("feedbackTitle").style.color="#059669";$("feedbackText").textContent=wrongOnQuestion?"Cố gắng rất tốt! Em đã tìm được đáp án đúng. +10 điểm":"Tuyệt vời! Em trả lời đúng ngay lần đầu. +10 điểm";
+  $("feedbackButton").textContent=qIndex===1?(islandIndex===4?"MỞ RƯƠNG KHO BÁU 🎁":"HOÀN THÀNH ĐẢO 🏝️"):"CÂU TIẾP THEO ➜";
+  $("feedback").classList.remove("hidden");
+ }else{
+  wrongOnQuestion=true;badSound();btn.disabled=true;
+  $("feedbackEmoji").textContent="💪🧐";$("feedbackTitle").textContent="THỬ LẠI NÀO!";
+  $("feedbackTitle").style.color="#d97706";$("feedbackText").textContent="Chưa chính xác rồi. Em hãy suy nghĩ và chọn một đáp án khác nhé!";
+  $("feedbackButton").textContent="QUAY LẠI CHỌN ĐÁP ÁN";
+  $("feedback").classList.remove("hidden");
+ }
+}
+function feedbackAction(){
+ clickSound();$("feedback").classList.add("hidden");
+ if(waitingCorrect){
+  if(qIndex===0){qIndex=1;renderQuestion()}
+  else{completeIsland()}
+ }
+}
+function completeIsland(){
+ if(islandIndex<4){
+  islandIndex++;renderMap();show("mapScreen");
+  $("mapContinue").textContent=`KHÁM PHÁ ${islands[islandIndex].name.toUpperCase()} 🚤`;
+  // Brief celebratory cue for each island completion
+  goodSound();
+ }else{finishGame()}
+}
+function finishGame(){
+ winSound();show("endScreen");
+ $("endStudent").textContent=`${student} · Lớp ${klass}`;
+ $("finalScore").textContent=score;$("finalCorrect").textContent=`${correctCount}/10`;
+ $("finalStars").textContent=correctCount>=9?"⭐⭐⭐":correctCount>=6?"⭐⭐":"⭐";
+ if(window.confetti){} // Optional celebration; game remains fully playable without external effects.
+}
+function restartGame(){
+ $("studentName").value=student;$("studentClass").value=klass;
+ islandIndex=0;qIndex=0;score=0;correctCount=0;
+ $("welcomeLine").textContent=`Chào nhà thám hiểm ${student} – Lớp ${klass}!`;
+ renderMap();show("mapScreen");
+}
+(function bubbles(){const ocean=document.querySelector(".ocean");for(let i=0;i<18;i++){const b=document.createElement("i");b.className="bubble";const s=8+Math.random()*24;b.style.width=s+"px";b.style.height=s+"px";b.style.left=Math.random()*100+"%";b.style.animationDelay=(-Math.random()*15)+"s";b.style.animationDuration=(9+Math.random()*10)+"s";ocean.appendChild(b)}})();
+</script>
+</body>
+</html>
